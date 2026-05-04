@@ -1,24 +1,27 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyderabad Car Rentals</title>
+<title>All India Car Rentals</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family:'Segoe UI', sans-serif;
 }
 
-/* Header */
+/* HEADER */
 header {
-    background: #000;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
     color: white;
     padding: 15px 40px;
     display: flex;
@@ -27,195 +30,181 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 header h2 {
-    font-size: 24px;
+    color:#00bfff;
+    text-shadow:0 0 10px rgba(0,191,255,0.7);
 }
 
+/* NAV */
 nav a {
+    position: relative;
     color: white;
+    margin-left: 25px;
     text-decoration: none;
-    margin-left: 20px;
-    font-weight: 500;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #1e90ff;
+    color: #00bfff;
+    transform: scale(1.15);
 }
 
-/* Hero Section */
+nav a::after {
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00bfff;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* HERO */
 .hero {
-    height: 90vh;
-    background: url('https://images.unsplash.com/photo-1502877338535-766e1452684a') center/cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    text-align: center;
+    height:90vh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    animation: slider 15s infinite;
 }
 
-.hero h1 {
-    background: rgba(0,0,0,0.6);
-    padding: 20px;
-    border-radius: 10px;
-    font-size: 40px;
+.hero::before {
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
 }
 
-.hero p {
-    margin-top: 15px;
-    font-size: 20px;
+.hero h1, .hero p {
+    position:relative;
+    z-index:2;
 }
 
-.btn {
-    display: inline-block;
-    margin: 15px 10px;
-    padding: 12px 25px;
-    background: #1e90ff;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+@keyframes slider {
+    0% {background:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8') center/cover;}
+    33% {background:url('https://images.unsplash.com/photo-1504215680853-026ed2a45def') center/cover;}
+    66% {background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover;}
+    100% {background:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8') center/cover;}
 }
 
-.btn:hover {
-    background: #0066cc;
-}
-
-/* General Sections */
+/* SECTION */
 section {
-    padding: 70px 30px;
-    text-align: center;
+    padding:60px;
+    text-align:center;
+    background:linear-gradient(to right,#f8f9fa,#e3f2fd);
 }
 
-section h2 {
-    margin-bottom: 30px;
-    font-size: 32px;
-}
-
-/* Cars Section */
+/* CARS */
 .cars {
-    display: flex;
-    gap: 25px;
-    justify-content: center;
-    flex-wrap: wrap;
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
 }
 
 .card {
-    width: 280px;
-    background: #f4f4f4;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    min-width:280px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
 }
 
 .card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+    width:100%;
+    height:200px;
+    object-fit:cover;
 }
 
-.card h3 {
-    margin: 15px 0 10px;
-}
-
-.card p {
-    margin-bottom: 20px;
-    font-weight: bold;
-    color: #1e90ff;
-}
-
-/* Booking Form */
+/* FORM */
 form {
-    width: 350px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
+    width:300px;
+    margin:auto;
 }
 
-form input,
-form select {
-    margin: 10px 0;
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+input, select, button {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
 }
 
-form button {
-    margin-top: 15px;
-    padding: 14px;
-    border: none;
-    background: #1e90ff;
-    color: white;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
+button {
+    background: linear-gradient(45deg,#1e90ff,#00bfff);
+    color:white;
+    border:none;
 }
 
-form button:hover {
-    background: #0066cc;
+button:hover {
+    transform:scale(1.05);
 }
 
-/* Contact */
+/* CONTACT */
 .contact {
-    background: #111;
-    color: white;
+    background:#111;
+    color:white;
 }
 
-.contact p {
-    margin: 10px 0;
-    font-size: 18px;
-}
-
-/* WhatsApp */
+/* WHATSAPP */
 .whatsapp {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: green;
-    color: white;
-    padding: 16px;
-    border-radius: 50%;
-    text-decoration: none;
-    font-size: 22px;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:green;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header>
-    <h2>🚗 Hyderabad Car Rentals</h2>
+    <h2>🚗 ALL INDIA Car Rentals</h2>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#cars">Cars</a>
         <a href="#booking">Booking</a>
         <a href="#contact">Contact</a>
+        <a href="/my-bookings/">My Bookings</a>
     </nav>
 </header>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 <section class="hero" id="home">
-    <h1>24/7 Car Rental Services in Hyderabad</h1>
+    <h1>24/7 Car Rental Services Across India</h1>
     <p>Fast • Reliable • Affordable</p>
-
-    <div>
-        <a href="tel:7013143837" class="btn">📞 Call Guna</a>
-        <a href="tel:8096678345" class="btn">📞 Call Bhaskar</a>
-    </div>
 </section>
 
-<!-- AVAILABLE CARS -->
+<!-- CARS -->
 <section id="cars">
     <h2>Available Cars</h2>
 
     <div class="cars">
         {% for car in cars %}
         <div class="card">
-            <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            <img src="{{ car.image.url }}">
             <h3>{{ car.name }}</h3>
             <p>₹{{ car.price_per_day }}/day</p>
         </div>
@@ -227,6 +216,12 @@ form button:hover {
 <section id="booking">
     <h2>Book Your Car</h2>
 
+    {% for message in messages %}
+    <div style="background:green;color:white;padding:10px;margin-bottom:10px;">
+        {{ message }}
+    </div>
+    {% endfor %}
+
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
@@ -236,25 +231,20 @@ form button:hover {
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
-    <h2>Contact Us</h2>
+    <h2>Contact</h2>
+    <p>📍 Available Across India</p>
+    <p>📞 7013143837</p>
 
-    <p>📍 Hyderabad</p>
-    <p>⏰ Available 24 Hours</p>
-    <p>📞 Guna: 7013143837</p>
-    <p>📞 Bhaskar: 8096678345</p>
-
-    <iframe
-        src="https://maps.google.com/maps?q=hyderabad&t=&z=13&ie=UTF8&iwloc=&output=embed"
-        width="100%"
-        height="300"
-        style="margin-top:20px; border:none;">
+    <iframe 
+    src="https://maps.google.com/maps?q=india&t=&z=5&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="300"
+    style="border:none;margin-top:20px;">
     </iframe>
 </section>
 
 <!-- WHATSAPP -->
-<a href="https://wa.me/917013143837" class="whatsapp">
-    💬
-</a>
+<a href="https://wa.me/917013143837?text=New booking request from website"
+   class="whatsapp">💬</a>
 
 </body>
 </html>

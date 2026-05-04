@@ -1,8 +1,9 @@
 from django import forms
 from .models import Booking
 
-
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
-        fields = ['name', 'phone', 'booking_date', 'car']
+        fields = ['car', 'booking_date']
+
+        

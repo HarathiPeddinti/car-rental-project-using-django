@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Owner Dashboard</title>
+</head>
+
+<body>
+
+<h2>Owner Dashboard</h2>
+
+{% for booking in bookings %}
+<div style="border:1px solid black; margin:10px; padding:10px;">
+    <p>Car: {{ booking.car.name }}</p>
+    <p>Date: {{ booking.booking_date }}</p>
+    <p>User: {{ booking.user.username }}</p>
+    <p>Status: {{ booking.status }}</p>
+
+    <a href="/approve/{{ booking.id }}">Approve</a>
+    <a href="/reject/{{ booking.id }}">Reject</a>
+</div>
+{% endfor %}
+
+<a href="/">Back</a>
+
+</body>
+</html>

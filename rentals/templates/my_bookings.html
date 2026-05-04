@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings</title>
+</head>
+
+<body>
+
+<h2>My Bookings</h2>
+
+{% for booking in bookings %}
+<div style="border:1px solid black; margin:10px; padding:10px;">
+    <p>Car: {{ booking.car.name }}</p>
+    <p>Date: {{ booking.booking_date }}</p>
+    <p>Status: {{ booking.status }}</p>
+</div>
+{% endfor %}
+
+<a href="/">Back</a>
+
+</body>
+</html>
